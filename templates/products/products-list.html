@@ -446,11 +446,15 @@
                                                                                    aria-hidden="true"></i>
                                                                             </a>
                                                                         </form>
-                                                                        <a class="addToWishlist" href="#" data-rel="1"
-                                                                           onclick="">
-                                                                            <i class="fa fa-heart"
+                                                                        {# grid view heart button #}
+                                                                        <a class="addToWishlist"
+                                                                           href="{% url 'products:wishlist' pk=product.id %}?next={{ request.get_full_path|urlencode }}">
+                                                                            <i {% if product|in_wishlist:request %}style="color: red;"{% endif %}
+                                                                               class="fa fa-heart"
                                                                                aria-hidden="true"></i>
                                                                         </a>
+
+                                                                        {# list view heart button - same thing #}
                                                                         <a href="{% url 'products:detail' pk=product.id %}"
                                                                            class="quick-view hidden-sm-down"
                                                                            data-link-action="quickview">

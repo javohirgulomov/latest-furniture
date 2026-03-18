@@ -70,3 +70,17 @@ def add_or_remove_from_cart(request, pk):
     request.session['cart'] = cart
     next_url = request.GET.get('next', reverse_lazy('products:list'))
     return redirect(next_url)
+
+
+def add_or_remove_from_wishlist(request, pk):
+    wishlist = request.session.get('wishlist', [])
+
+    if pk in wishlist:
+        wishlist.remove(pk)
+    else:
+        wishlist.append(pk)
+
+    request.session['wishlist'] = wishlist
+
+    next_url = request.GET.get('next', reverse_lazy('products:list'))
+    return redirect(next_url)

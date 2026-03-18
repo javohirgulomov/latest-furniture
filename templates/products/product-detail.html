@@ -509,8 +509,10 @@
                                                                                    aria-hidden="true"></i>
                                                                                 <span>Add to cart</span>
                                                                             </button>
-                                                                            <a class="addToWishlist" href="#">
-                                                                                <i class="fa fa-heart"
+                                                                            <a class="addToWishlist"
+                                                                               href="{% url 'products:wishlist' pk=product.id %}?next={{ request.get_full_path|urlencode }}">
+                                                                                <i {% if product|in_wishlist:request %}style="color: red;"{% endif %}
+                                                                                   class="fa fa-heart"
                                                                                    aria-hidden="true"></i>
                                                                             </a>
                                                                         </span>
