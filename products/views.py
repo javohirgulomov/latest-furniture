@@ -1,5 +1,5 @@
 from django.db.models import Q
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView
 
@@ -51,21 +51,48 @@ class ProductDetailView(DetailView):
     def get_queryset(self):
         return Product.objects.filter(is_active=True)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        product = self.get_object()
+
+        context['related_products'] = Product.objects.filter(
+            is_active=True,
+            categories__in=product.categories.all()
+        ).exclude(id=product.id).distinct()[:3]
+
+        context['best_sellers'] = Product.objects.filter(
+            is_active=True,
+            is_featured=True
+        ).exclude(id=product.id)[:3]
+
+        context['tags'] = ProductTag.objects.all()
+
+        context['categories'] = ProductCategory.objects.filter(
+            is_active=True,
+            parent=None
+        )
+
+        return context
+
 
 def add_or_remove_from_cart(request, pk):
-    cart = request.session.get('cart', [])
-    # session = {
-    #     'cart': {
-    #         1: {
-    #             "quantity": 2,
-    #             "color": 1
-    #         }
-    #     }
-    # }
+    cart = request.session.get('cart', {})
+
+    # if old cart was a list, reset it to empty dict
+    if isinstance(cart, list):
+        cart = {}
+
+    pk = str(pk)
+
     if pk in cart:
-        cart.remove(pk)
+        del cart[pk]
     else:
-        cart.append(pk)
+        quantity = int(request.POST.get('quantity', 1))
+        color_id = request.POST.get('color', None)
+        cart[pk] = {
+            'quantity': quantity,
+            'color': color_id
+        }
 
     request.session['cart'] = cart
     next_url = request.GET.get('next', reverse_lazy('products:list'))
@@ -84,3 +111,41 @@ def add_or_remove_from_wishlist(request, pk):
 
     next_url = request.GET.get('next', reverse_lazy('products:list'))
     return redirect(next_url)
+
+def cart_view(request):
+    cart = request.session.get('cart', {})
+
+    cart_items = []
+    total = 0
+
+    for product_id, item in cart.items():
+        try:
+            product = Product.objects.get(pk=int(product_id), is_active=True)
+            quantity = item['quantity']
+            color_id = item.get('color')
+            color = None
+            if color_id:
+                try:
+                    from products.models import ProductColor
+                    color = ProductColor.objects.get(pk=int(color_id))
+                except:
+                    pass
+
+            price = product.discount_price_usd if product.has_discount else product.price_usd
+            item_total = price * quantity
+            total += item_total
+
+            cart_items.append({
+                'product': product,
+                'quantity': quantity,
+                'color': color,
+                'item_total': item_total,
+            })
+        except Product.DoesNotExist:
+            pass
+
+    context = {
+        'cart_items': cart_items,
+        'total': total,
+    }
+    return render(request, 'products/cart.html', context)

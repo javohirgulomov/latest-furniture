@@ -12,8 +12,8 @@ def get_full_path(path, code):
 
 @register.filter
 def in_cart(product, request):
-    cart = request.session.get('cart', [])
-    return product.id in cart
+    cart = request.session.get('cart', {})
+    return str(product.id) in cart
 
 @register.filter
 def in_wishlist(product, request):

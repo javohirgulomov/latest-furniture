@@ -1,4 +1,5 @@
 {% extends 'layout/base.html' %}
+{% load my_tags %}
 {% load static %}
 {% block title %}{{ product.name }}{% endblock %}
 {% block id %}id="product-detail"{% endblock %}
@@ -192,181 +193,73 @@
                                         </div>
 
                                         <!-- best seller -->
+                                        <!-- best seller -->
                                         <div class="sidebar-block">
-                                            <div class="title-block">
-                                                Best seller
-                                            </div>
+                                            <div class="title-block">Best Seller</div>
                                             <div class="product-content tab-content">
                                                 <div class="row">
-                                                    <div class="item col-md-12">
-                                                        <div class="product-miniature item-one first-item d-flex">
-                                                            <div class="thumbnail-container border">
-                                                                <a href="product-detail.html">
-                                                                    <img class="img-fluid image-cover"
-                                                                         src="{% static 'img/product/1.jpg' %}"
-                                                                         alt="img">
-                                                                    <img class="img-fluid image-secondary"
-                                                                         src="{% static 'img/product/22.jpg' %}"
-                                                                         alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="product-description">
-                                                                <div class="product-groups">
-                                                                    <div class="product-title">
-                                                                        <a href="product-detail.html">Nulla et justo
-                                                                            augue</a>
-                                                                    </div>
-                                                                    <div class="rating">
-                                                                        <div class="star-content">
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
+                                                    {% for item in best_sellers %}
+                                                        <div class="item col-md-12">
+                                                            <div class="product-miniature item-one first-item d-flex">
+                                                                <div class="thumbnail-container border">
+                                                                    <a href="{% url 'products:detail' pk=item.id %}">
+                                                                        {% with item.images.first as img %}
+                                                                            {% if img %}
+                                                                                <img class="img-fluid image-cover"
+                                                                                     src="{{ img.image.url }}"
+                                                                                     alt="{{ item.name }}">
+                                                                            {% endif %}
+                                                                        {% endwith %}
+                                                                    </a>
+                                                                </div>
+                                                                <div class="product-description">
+                                                                    <div class="product-groups">
+                                                                        <div class="product-title">
+                                                                            <a href="{% url 'products:detail' pk=item.id %}">
+                                                                                {{ item.name }}
+                                                                            </a>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="product-group-price">
-                                                                        <div class="product-price-and-shipping">
-                                                                            <span class="price">£28.08</span>
+                                                                        <div class="product-group-price">
+                                                                            <div class="product-price-and-shipping">
+                                                                                {% if item.has_discount %}
+                                                                                    <span class="price"
+                                                                                          style="text-decoration: line-through;">
+                                                                                        ${{ item.price_usd }}
+                                                                                    </span>
+                                                                                    <span class="price">
+                                                                                        ${{ item.discount_price_usd }}
+                                                                                    </span>
+                                                                                {% else %}
+                                                                                    <span class="price">
+                                                                                        ${{ item.price_usd }}
+                                                                                    </span>
+                                                                                {% endif %}
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="item col-md-12">
-                                                        <div class="product-miniature item-one first-item d-flex">
-                                                            <div class="thumbnail-container border">
-                                                                <a href="product-detail.html">
-                                                                    <img class="img-fluid image-cover"
-                                                                         src="{% static 'img/product/2.jpg' %}"
-                                                                         alt="img">
-                                                                    <img class="img-fluid image-secondary"
-                                                                         src="{% static 'img/product/11.jpg' %}"
-                                                                         alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="product-description">
-                                                                <div class="product-groups">
-                                                                    <div class="product-title">
-                                                                        <a href="product-detail.html">Nulla et justo
-                                                                            augue</a>
-                                                                    </div>
-                                                                    <div class="rating">
-                                                                        <div class="star-content">
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="product-group-price">
-                                                                        <div class="product-price-and-shipping">
-                                                                            <span class="price">£31.08</span>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="item col-md-12">
-                                                        <div class="product-miniature item-one first-item d-flex">
-                                                            <div class="thumbnail-container border">
-                                                                <a href="product-detail.html">
-                                                                    <img class="img-fluid image-cover"
-                                                                         src="{% static 'img/product/3.jpg' %}"
-                                                                         alt="img">
-                                                                    <img class="img-fluid image-secondary"
-                                                                         src="{% static 'img/product/14.jpg' %}"
-                                                                         alt="img">
-                                                                </a>
-                                                            </div>
-                                                            <div class="product-description">
-                                                                <div class="product-groups">
-                                                                    <div class="product-title">
-                                                                        <a href="product-detail.html">Nulla et justo
-                                                                            augue</a>
-                                                                    </div>
-                                                                    <div class="rating">
-                                                                        <div class="star-content">
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                            <div class="star"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="product-group-price">
-                                                                        <div class="product-price-and-shipping">
-                                                                            <span class="price">£20.08</span>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                    {% empty %}
+                                                        <p>No featured products yet</p>
+                                                    {% endfor %}
                                                 </div>
                                             </div>
-
                                         </div>
 
                                         <!-- product tag -->
+                                        <!-- product tags -->
                                         <div class="sidebar-block product-tags">
-                                            <div class="title-block">
-                                                Product Tags
-                                            </div>
+                                            <div class="title-block">Product Tags</div>
                                             <div class="block-content">
                                                 <ul class="listSidebarBlog list-unstyled">
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Hot Trend">Hot
-                                                            Trend</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#"
-                                                           title="Show products matching tag Jewelry">Jewelry</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="man.html"
-                                                           title="Show products matching tag Man">Man</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Party">Party</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#"
-                                                           title="Show products matching tag SamSung">SamSung</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Shirt Dresses">Shirt
-                                                            Dresses</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Shoes">Shoes</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Summer">Summer</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#"
-                                                           title="Show products matching tag Sweaters">Sweaters</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Winter">Winter</a>
-                                                    </li>
-
-                                                    <li>
-                                                        <a href="#" title="Show products matching tag Woman">Woman</a>
-                                                    </li>
+                                                    {% for tag in tags %}
+                                                        <li>
+                                                            <a href="{% url 'products:list' %}?tag={{ tag.id }}">
+                                                                {{ tag.name }}
+                                                            </a>
+                                                        </li>
+                                                    {% endfor %}
                                                 </ul>
                                             </div>
                                         </div>
@@ -480,49 +373,80 @@
                                                                 <span class="red"></span>
                                                             </div>
                                                         </div>
-                                                        <div class="has-border cart-area">
-                                                            <div class="product-quantity">
-                                                                <div class="qty">
-                                                                    <div class="input-group">
-                                                                        <div class="quantity">
-                                                                            <span class="control-label">QTY : </span>
-                                                                            <input type="text" name="qty"
-                                                                                   id="quantity_wanted" value="1"
-                                                                                   class="input-group form-control">
+                                                        <form action="{% url 'products:cart' pk=product.id %}?next={{ request.get_full_path|urlencode }}"
+                                                              method="POST">
+                                                            {% csrf_token %}
 
-                                                                            <span class="input-group-btn-vertical">
-                                                                                <button class="btn btn-touchspin js-touchspin bootstrap-touchspin-up"
-                                                                                        type="button">
-                                                                                    +
+                                                            <div class="has-border cart-area">
+                                                                <div class="product-quantity">
+                                                                    <div class="qty">
+                                                                        <div class="input-group">
+                                                                            <div class="quantity">
+                                                                                <span class="control-label">QTY : </span>
+                                                                                <input type="number"
+                                                                                       name="quantity"
+                                                                                       id="quantity_wanted"
+                                                                                       value="1"
+                                                                                       min="1"
+                                                                                       class="input-group form-control">
+                                                                                <span class="input-group-btn-vertical">
+                                                                                    <button class="btn btn-touchspin js-touchspin bootstrap-touchspin-up"
+                                                                                            type="button"
+                                                                                            onclick="changeQty(1)">+</button>
+                                                                                    <button class="btn btn-touchspin js-touchspin bootstrap-touchspin-down"
+                                                                                            type="button"
+                                                                                            onclick="changeQty(-1)">-</button>
+                                                                                </span>
+                                                                            </div>
+
+                                                                            <!-- color select -->
+                                                                            <div class="colors" style="margin-left: 15px;">
+                                                                                <b class="title">Color : </b>
+                                                                                {% for color in product.colors.all %}
+                                                                                    <label style="cursor:pointer;">
+                                                                                        <input type="radio"
+                                                                                               name="color"
+                                                                                               value="{{ color.id }}"
+                                                                                               style="display:none;">
+                                                                                        <span style="background-color: {{ color.hex_code }};
+                                                                                                     width: 20px;
+                                                                                                     height: 20px;
+                                                                                                     border-radius: 50%;
+                                                                                                     display: inline-block;
+                                                                                                     border: 2px solid transparent;"
+                                                                                              onclick="this.style.border='2px solid black'">
+                                                                                        </span>
+                                                                                    </label>
+                                                                                {% endfor %}
+                                                                            </div>
+
+                                                                            <span class="add">
+                                                                                <button class="btn btn-primary add-to-cart add-item"
+                                                                                        type="submit">
+                                                                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                                                    <span>Add to cart</span>
                                                                                 </button>
-                                                                                <button class="btn btn-touchspin js-touchspin bootstrap-touchspin-down"
-                                                                                        type="button">
-                                                                                    -
-                                                                                </button>
+                                                                                <a class="addToWishlist"
+                                                                                   href="{% url 'products:wishlist' pk=product.id %}?next={{ request.get_full_path|urlencode }}">
+                                                                                    <i {% if product|in_wishlist:request %}style="color: red;"{% endif %}
+                                                                                       class="fa fa-heart" aria-hidden="true"></i>
+                                                                                </a>
                                                                             </span>
                                                                         </div>
-                                                                        <span class="add">
-                                                                            <button class="btn btn-primary add-to-cart add-item"
-                                                                                    data-button-action="add-to-cart"
-                                                                                    type="submit">
-                                                                                <i class="fa fa-shopping-cart"
-                                                                                   aria-hidden="true"></i>
-                                                                                <span>Add to cart</span>
-                                                                            </button>
-                                                                            <a class="addToWishlist"
-                                                                               href="{% url 'products:wishlist' pk=product.id %}?next={{ request.get_full_path|urlencode }}">
-                                                                                <i {% if product|in_wishlist:request %}style="color: red;"{% endif %}
-                                                                                   class="fa fa-heart"
-                                                                                   aria-hidden="true"></i>
-                                                                            </a>
-                                                                        </span>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="clearfix"></div>
-                                                            <p class="product-minimal-quantity">
-                                                            </p>
-                                                        </div>
+                                                        </form>
+
+                                                        <script>
+                                                            function changeQty(amount) {
+                                                                const input = document.getElementById('quantity_wanted')
+                                                                let current = parseInt(input.value) || 1
+                                                                current += amount
+                                                                if (current < 1) current = 1
+                                                                input.value = current
+                                                            }
+                                                        </script>
 
                                                         <div class="rating-comment has-border d-flex">
                                                             <div class="review-description d-flex">
@@ -731,208 +655,83 @@
                                                 </div>
                                             </div>
                                             <div class="related">
-                                                <div class="title-tab-content  text-center">
+                                                <div class="title-tab-content text-center">
                                                     <div class="title-product justify-content-start">
                                                         <h2>Related Products</h2>
                                                     </div>
                                                 </div>
                                                 <div class="tab-content">
                                                     <div class="row">
-                                                        <div class="item text-center col-md-4">
-                                                            <div class="product-miniature js-product-miniature item-one first-item">
-                                                                <div class="thumbnail-container border border">
-                                                                    <a href="product-detail.html">
-                                                                        <img class="img-fluid image-cover"
-                                                                             src="{% static 'img/product/1.jpg' %}"
-                                                                             alt="img">
-                                                                        <img class="img-fluid image-secondary"
-                                                                             src="{% static 'img/product/22.jpg' %}"
-                                                                             alt="img">
-                                                                    </a>
-                                                                    <div class="highlighted-informations">
-                                                                        <div class="variant-links">
-                                                                            <a href="#" class="color beige"
-                                                                               title="Beige"></a>
-                                                                            <a href="#" class="color orange"
-                                                                               title="Orange"></a>
-                                                                            <a href="#" class="color green"
-                                                                               title="Green"></a>
-                                                                        </div>
+                                                        {% for item in related_products %}
+                                                            <div class="item text-center col-md-4">
+                                                                <div class="product-miniature js-product-miniature item-one first-item">
+                                                                    <div class="thumbnail-container border">
+                                                                        <a href="{% url 'products:detail' pk=item.id %}">
+                                                                            {% for image in item.images.all %}
+                                                                                <img class="img-fluid {% if forloop.first %}image-cover{% else %}image-secondary{% endif %}"
+                                                                                     src="{{ image.image.url }}"
+                                                                                     alt="{{ item.name }}">
+                                                                            {% endfor %}
+                                                                        </a>
                                                                     </div>
-                                                                </div>
-                                                                <div class="product-description">
-                                                                    <div class="product-groups">
-                                                                        <div class="product-title">
-                                                                            <a href="product-detail.html">Nulla et justo
-                                                                                non augue</a>
-                                                                        </div>
-                                                                        <div class="rating">
-                                                                            <div class="star-content">
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
+                                                                    <div class="product-description">
+                                                                        <div class="product-groups">
+                                                                            <div class="product-title">
+                                                                                <a href="{% url 'products:detail' pk=item.id %}">
+                                                                                    {{ item.name }}
+                                                                                </a>
+                                                                            </div>
+                                                                            <div class="rating">
+                                                                                <div class="star-content">
+                                                                                    <div class="star"></div>
+                                                                                    <div class="star"></div>
+                                                                                    <div class="star"></div>
+                                                                                    <div class="star"></div>
+                                                                                    <div class="star"></div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="product-group-price">
+                                                                                <div class="product-price-and-shipping">
+                                                                                    {% if item.has_discount %}
+                                                                                        <span class="price"
+                                                                                              style="text-decoration: line-through;">
+                                                                                            ${{ item.price_usd }}
+                                                                                        </span>
+                                                                                        <span class="price">
+                                                                                            ${{ item.discount_price_usd }}
+                                                                                        </span>
+                                                                                    {% else %}
+                                                                                        <span class="price">
+                                                                                            ${{ item.price_usd }}
+                                                                                        </span>
+                                                                                    {% endif %}
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="product-group-price">
-                                                                            <div class="product-price-and-shipping">
-                                                                                <span class="price">£28.08</span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="product-buttons d-flex justify-content-center">
-                                                                        <form action="#" method="post"
-                                                                              class="formAddToCart">
-                                                                            <a class="add-to-cart" href="#"
-                                                                               data-button-action="add-to-cart">
-                                                                                <i class="fa fa-shopping-cart"
+                                                                        <div class="product-buttons d-flex justify-content-center">
+                                                                            <a class="add-to-cart"
+                                                                               href="{% url 'products:cart' pk=item.id %}?next={{ request.get_full_path|urlencode }}">
+                                                                                <i {% if item|in_cart:request %}style="color: red;"{% endif %}
+                                                                                   class="fa fa-shopping-cart"
                                                                                    aria-hidden="true"></i>
                                                                             </a>
-                                                                        </form>
-                                                                        <a class="addToWishlist" href="#" data-rel="1"
-                                                                           onclick="">
-                                                                            <i class="fa fa-heart"
-                                                                               aria-hidden="true"></i>
-                                                                        </a>
-                                                                        <a href="#" class="quick-view hidden-sm-down"
-                                                                           data-link-action="quickview">
-                                                                            <i class="fa fa-eye" aria-hidden="true"></i>
-                                                                        </a>
+                                                                            <a class="addToWishlist"
+                                                                               href="{% url 'products:wishlist' pk=item.id %}?next={{ request.get_full_path|urlencode }}">
+                                                                                <i {% if item|in_wishlist:request %}style="color: red;"{% endif %}
+                                                                                   class="fa fa-heart"
+                                                                                   aria-hidden="true"></i>
+                                                                            </a>
+                                                                            <a href="{% url 'products:detail' pk=item.id %}"
+                                                                               class="quick-view hidden-sm-down">
+                                                                                <i class="fa fa-eye" aria-hidden="true"></i>
+                                                                            </a>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="item text-center col-md-4">
-                                                            <div class="product-miniature js-product-miniature item-one first-item">
-                                                                <div class="thumbnail-container border">
-                                                                    <a href="product-detail.html">
-                                                                        <img class="img-fluid image-cover"
-                                                                             src="{% static 'img/product/2.jpg' %}"
-                                                                             alt="img">
-                                                                        <img class="img-fluid image-secondary"
-                                                                             src="{% static 'img/product/11.jpg' %}"
-                                                                             alt="img">
-                                                                    </a>
-                                                                    <div class="highlighted-informations">
-                                                                        <div class="variant-links">
-                                                                            <a href="#" class="color beige"
-                                                                               title="Beige"></a>
-                                                                            <a href="#" class="color orange"
-                                                                               title="Orange"></a>
-                                                                            <a href="#" class="color green"
-                                                                               title="Green"></a>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="product-description">
-                                                                    <div class="product-groups">
-                                                                        <div class="product-title">
-                                                                            <a href="product-detail.html">Nulla et justo
-                                                                                non augue</a>
-                                                                        </div>
-                                                                        <div class="rating">
-                                                                            <div class="star-content">
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="product-group-price">
-                                                                            <div class="product-price-and-shipping">
-                                                                                <span class="price">£31.08</span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="product-buttons d-flex justify-content-center">
-                                                                        <form action="#" method="post"
-                                                                              class="formAddToCart">
-                                                                            <a class="add-to-cart" href="#"
-                                                                               data-button-action="add-to-cart">
-                                                                                <i class="fa fa-shopping-cart"
-                                                                                   aria-hidden="true"></i>
-                                                                            </a>
-                                                                        </form>
-                                                                        <a class="addToWishlist" href="#" data-rel="1"
-                                                                           onclick="">
-                                                                            <i class="fa fa-heart"
-                                                                               aria-hidden="true"></i>
-                                                                        </a>
-                                                                        <a href="#" class="quick-view hidden-sm-down"
-                                                                           data-link-action="quickview">
-                                                                            <i class="fa fa-eye" aria-hidden="true"></i>
-                                                                        </a>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="item text-center col-md-4">
-                                                            <div class="product-miniature js-product-miniature item-one first-item">
-                                                                <div class="thumbnail-container border">
-                                                                    <a href="product-detail.html">
-                                                                        <img class="img-fluid image-cover"
-                                                                             src="{% static 'img/product/3.jpg' %}"
-                                                                             alt="img">
-                                                                        <img class="img-fluid image-secondary"
-                                                                             src="{% static 'img/product/14.jpg' %}"
-                                                                             alt="img">
-                                                                    </a>
-                                                                    <div class="highlighted-informations">
-                                                                        <div class="variant-links">
-                                                                            <a href="#" class="color beige"
-                                                                               title="Beige"></a>
-                                                                            <a href="#" class="color orange"
-                                                                               title="Orange"></a>
-                                                                            <a href="#" class="color green"
-                                                                               title="Green"></a>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="product-description">
-                                                                    <div class="product-groups">
-                                                                        <div class="product-title">
-                                                                            <a href="product-detail.html">Nulla et justo
-                                                                                non augue</a>
-                                                                        </div>
-                                                                        <div class="rating">
-                                                                            <div class="star-content">
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                                <div class="star"></div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="product-group-price">
-                                                                            <div class="product-price-and-shipping">
-                                                                                <span class="price">£20.08</span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="product-buttons d-flex justify-content-center">
-                                                                        <form action="#" method="post"
-                                                                              class="formAddToCart">
-                                                                            <a class="add-to-cart" href="#"
-                                                                               data-button-action="add-to-cart">
-                                                                                <i class="fa fa-shopping-cart"
-                                                                                   aria-hidden="true"></i>
-                                                                            </a>
-                                                                        </form>
-                                                                        <a class="addToWishlist" href="#" data-rel="1"
-                                                                           onclick="">
-                                                                            <i class="fa fa-heart"
-                                                                               aria-hidden="true"></i>
-                                                                        </a>
-                                                                        <a href="#" class="quick-view hidden-sm-down"
-                                                                           data-link-action="quickview">
-                                                                            <i class="fa fa-eye" aria-hidden="true"></i>
-                                                                        </a>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
+                                                        {% empty %}
+                                                            <p>No related products found</p>
+                                                        {% endfor %}
                                                     </div>
                                                 </div>
                                             </div>
